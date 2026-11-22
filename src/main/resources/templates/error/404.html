@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="sq" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{armendkrasniqi/layout :: layout(~{::title}, ~{::section})}">
+<head><title>Nuk u gjet</title></head>
+<body>
+<section class="empty-state">
+    <h1>Faqja nuk u gjet</h1>
+    <p>Burimi që kërkove nuk ekziston.</p>
+    <a class="button primary" th:href="@{/products}">Kthehu te produktet</a>
+</section>
+</body>
+</html>
