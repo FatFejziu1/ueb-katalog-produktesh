@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="sq" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{armendkrasniqi/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="${formTitle}">Kategori</title></head>
+<body>
+<section class="form-card">
+    <h1 th:text="${formTitle}">Kategori</h1>
+    <form th:object="${category}"
+          th:action="${category.id == null} ? @{/categories} : @{/categories/{id}(id=${category.id})}"
+          method="post">
+        <label for="name">Emri</label>
+        <input id="name" th:field="*{name}" maxlength="80" required>
+        <p class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+
+        <label for="description">Përshkrimi</label>
+        <textarea id="description" th:field="*{description}" rows="4" maxlength="300"></textarea>
+        <p class="field-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></p>
+
+        <div class="form-actions">
+            <button class="button primary" type="submit">Ruaj</button>
+            <a class="button secondary" th:href="@{/categories}">Anulo</a>
+        </div>
+    </form>
+</section>
+</body>
+</html>

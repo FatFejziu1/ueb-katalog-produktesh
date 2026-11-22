@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="sq" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{armendkrasniqi/layout :: layout(~{::title}, ~{::section})}">
+<head><title>Kategoritë</title></head>
+<body>
+<section>
+    <div class="page-heading">
+        <div>
+            <h1>Kategoritë</h1>
+            <p>Organizo produktet sipas kategorisë.</p>
+        </div>
+        <a class="button primary" th:href="@{/categories/new}">Shto kategori</a>
+    </div>
+    <div class="empty-state" th:if="${#lists.isEmpty(categories)}">
+        Ende nuk ka kategori. Krijo kategorinë e parë.
+    </div>
+    <div class="table-wrap" th:unless="${#lists.isEmpty(categories)}">
+        <table>
+            <thead>
+            <tr><th>Emri</th><th>Përshkrimi</th><th class="actions-column">Veprime</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="category : ${categories}">
+                <td th:text="${category.name}"></td>
+                <td th:text="${category.description ?: '—'}"></td>
+                <td class="actions">
+                    <a class="button secondary small" th:href="@{/categories/{id}/edit(id=${category.id})}">Ndrysho</a>
+                    <form th:action="@{/categories/{id}/delete(id=${category.id})}" method="post"
+                          onsubmit="return confirm('A dëshiron ta fshish këtë kategori?');">
+                        <button class="button danger small" type="submit">Fshij</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
+</html>

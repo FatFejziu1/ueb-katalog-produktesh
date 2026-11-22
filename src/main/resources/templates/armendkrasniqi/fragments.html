@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="sq" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<header th:fragment="header" class="site-header">
+    <div class="container header-content">
+        <a class="brand" th:href="@{/products}">Katalogu i produkteve</a>
+        <nav aria-label="Navigimi kryesor">
+            <a th:href="@{/products}">Produktet</a>
+            <a th:href="@{/categories}">Kategoritë</a>
+            <span sec:authorize="isAuthenticated()" class="account">
+                <span sec:authentication="name"></span>
+                <form th:action="@{/logout}" method="post">
+                    <button class="link-button" type="submit">Dil</button>
+                </form>
+            </span>
+        </nav>
+    </div>
+</header>
+<footer th:fragment="footer" class="site-footer">
+    <div class="container">Projekt mësimor · Katalog produktesh</div>
+</footer>
+</body>
+</html>

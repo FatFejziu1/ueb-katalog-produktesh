@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="sq" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{armendkrasniqi/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="${formTitle}">Produkt</title></head>
+<body>
+<section class="form-card">
+    <h1 th:text="${formTitle}">Produkt</h1>
+    <form th:object="${productForm}"
+          th:action="${productId == null} ? @{/products} : @{/products/{id}(id=${productId})}"
+          method="post">
+        <label for="name">Emri</label>
+        <input id="name" th:field="*{name}" maxlength="120" required>
+        <p class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+
+        <label for="description">Përshkrimi</label>
+        <textarea id="description" th:field="*{description}" rows="4" maxlength="500"></textarea>
+        <p class="field-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></p>
+
+        <label for="price">Çmimi (€)</label>
+        <input id="price" th:field="*{price}" type="number" min="0.01" step="0.01" required>
+        <p class="field-error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></p>
+
+        <label for="stock">Stoku</label>
+        <input id="stock" th:field="*{stock}" type="number" min="0" step="1" required>
+        <p class="field-error" th:if="${#fields.hasErrors('stock')}" th:errors="*{stock}"></p>
+
+        <label for="categoryId">Kategoria</label>
+        <select id="categoryId" th:field="*{categoryId}" required>
+            <option value="">Zgjedh kategorinë</option>
+            <option th:each="category : ${categories}" th:value="${category.id}" th:text="${category.name}"></option>
+        </select>
+        <p class="field-error" th:if="${#fields.hasErrors('categoryId')}" th:errors="*{categoryId}"></p>
+        <p class="field-error" th:if="${categoryError}" th:text="${categoryError}"></p>
+
+        <div class="form-actions">
+            <button class="button primary" type="submit" th:disabled="${#lists.isEmpty(categories)}">Ruaj</button>
+            <a class="button secondary" th:href="@{/products}">Anulo</a>
+        </div>
+    </form>
+</section>
+</body>
+</html>

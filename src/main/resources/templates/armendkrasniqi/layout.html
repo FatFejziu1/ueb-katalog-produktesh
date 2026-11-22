@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="sq" xmlns:th="http://www.thymeleaf.org"
+      th:fragment="layout(pageTitle, pageContent)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:replace="${pageTitle}">Katalogu i produkteve</title>
+    <link rel="stylesheet" th:href="@{/armendkrasniqi/css/style.css}">
+</head>
+<body>
+<header th:replace="~{armendkrasniqi/fragments :: header}"></header>
+<main class="container">
+    <div class="alert success" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+    <section th:replace="${pageContent}"></section>
+</main>
+<footer th:replace="~{armendkrasniqi/fragments :: footer}"></footer>
+</body>
+</html>

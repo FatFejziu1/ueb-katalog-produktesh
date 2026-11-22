@@ -1,0 +1,322 @@
+:root {
+    color-scheme: light;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1f2937;
+    background: #f4f6fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+}
+
+.container {
+    width: min(1100px, calc(100% - 32px));
+    margin: 0 auto;
+}
+
+.site-header {
+    background: #172554;
+    color: #fff;
+}
+
+.header-content,
+nav,
+.account,
+.page-heading,
+.actions,
+.form-actions {
+    display: flex;
+    align-items: center;
+}
+
+.header-content,
+.page-heading {
+    justify-content: space-between;
+}
+
+.header-content {
+    min-height: 64px;
+    gap: 20px;
+}
+
+.brand,
+nav a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.brand {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+nav {
+    gap: 20px;
+}
+
+.account {
+    gap: 12px;
+}
+
+.account form,
+.actions form {
+    margin: 0;
+}
+
+.link-button {
+    padding: 0;
+    border: 0;
+    color: #fff;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    text-decoration: underline;
+}
+
+main.container {
+    min-height: calc(100vh - 128px);
+    padding-top: 36px;
+    padding-bottom: 48px;
+}
+
+.page-heading {
+    margin-bottom: 22px;
+    gap: 16px;
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.6rem, 3vw, 2rem);
+}
+
+.page-heading p,
+.form-card > p {
+    margin: 0;
+    color: #64748b;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.primary {
+    color: #fff;
+    background: #1d4ed8;
+}
+
+.secondary {
+    color: #1e293b;
+    background: #e2e8f0;
+}
+
+.danger {
+    color: #fff;
+    background: #b91c1c;
+}
+
+.small {
+    min-height: 32px;
+    padding: 5px 10px;
+    font-size: .9rem;
+}
+
+.table-wrap,
+.form-card,
+.empty-state {
+    overflow-x: auto;
+    padding: 22px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgb(15 23 42 / 5%);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 13px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+}
+
+th {
+    color: #475569;
+    font-size: .9rem;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.actions {
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.actions-column {
+    text-align: right;
+}
+
+.description {
+    display: block;
+    margin-top: 4px;
+    color: #64748b;
+}
+
+.form-card {
+    width: min(620px, 100%);
+    margin: 0 auto;
+}
+
+.form-card h1 {
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    margin: 16px 0 6px;
+    font-weight: 600;
+}
+
+input,
+textarea,
+select {
+    display: block;
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid #93c5fd;
+    border-color: #2563eb;
+}
+
+.field-error {
+    margin: 5px 0 0;
+    color: #b91c1c;
+    font-size: .9rem;
+}
+
+.form-actions {
+    margin-top: 22px;
+    gap: 10px;
+}
+
+.alert {
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    border-radius: 6px;
+}
+
+.success {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.error {
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+.site-footer {
+    padding: 20px 0;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: .9rem;
+}
+
+.login-page {
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: #f4f6fa;
+}
+
+.login-card {
+    width: min(420px, 100%);
+    padding: 30px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgb(15 23 42 / 8%);
+}
+
+.login-card h1 {
+    font-size: 1.55rem;
+}
+
+.login-card > p {
+    margin: 0 0 20px;
+    color: #64748b;
+}
+
+.login-card > .auth-switch {
+    margin: 18px 0 0;
+    text-align: center;
+}
+
+.auth-switch a {
+    color: #1d4ed8;
+    font-weight: 600;
+}
+
+.login-card .full-width {
+    width: 100%;
+    margin-top: 20px;
+}
+
+@media (max-width: 640px) {
+    .header-content,
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px 0;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .actions {
+        flex-wrap: wrap;
+    }
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="sq" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{armendkrasniqi/layout :: layout(~{::title}, ~{::section})}">
+<head><title>Produktet</title></head>
+<body>
+<section>
+    <div class="page-heading">
+        <div>
+            <h1>Produktet</h1>
+            <p>Menaxho katalogun e produkteve dhe stokun.</p>
+        </div>
+        <a class="button primary" th:href="@{/products/new}">Shto produkt</a>
+    </div>
+    <div class="empty-state" th:if="${#lists.isEmpty(products)}">
+        Ende nuk ka produkte. Shto produktin e parë.
+    </div>
+    <div class="table-wrap" th:unless="${#lists.isEmpty(products)}">
+        <table>
+            <thead>
+            <tr><th>Produkti</th><th>Kategoria</th><th>Çmimi</th><th>Stoku</th><th class="actions-column">Veprime</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="product : ${products}">
+                <td>
+                    <strong th:text="${product.name}"></strong>
+                    <small class="description" th:if="${product.description}" th:text="${product.description}"></small>
+                </td>
+                <td th:text="${product.category.name}"></td>
+                <td th:text="${#numbers.formatDecimal(product.price, 1, 2)} + ' €'"></td>
+                <td th:text="${product.stock}"></td>
+                <td class="actions">
+                    <a class="button secondary small" th:href="@{/products/{id}/edit(id=${product.id})}">Ndrysho</a>
+                    <form th:action="@{/products/{id}/delete(id=${product.id})}" method="post"
+                          onsubmit="return confirm('A dëshiron ta fshish këtë produkt?');">
+                        <button class="button danger small" type="submit">Fshij</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
+</html>
