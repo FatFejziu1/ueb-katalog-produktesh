@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="sq" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Krijo llogari · Katalogu i produkteve</title>
+    <link rel="stylesheet" th:href="@{/armendkrasniqi/css/style.css}">
+</head>
+<body class="login-page">
+<main class="login-card">
+    <h1>Krijo llogari</h1>
+    <p>Llogaria ruhet në databazën e aplikacionit.</p>
+    <form th:action="@{/signup}" th:object="${registrationForm}" method="post">
+        <label for="username">Emri i përdoruesit</label>
+        <input id="username" th:field="*{username}" type="text" minlength="3" maxlength="30"
+               pattern="[A-Za-z0-9._-]+" autocomplete="username" required autofocus>
+        <p class="field-error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></p>
+
+        <label for="password">Fjalëkalimi</label>
+        <input id="password" name="password" type="password" minlength="8" maxlength="72"
+               autocomplete="new-password" required>
+        <p class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+
+        <label for="confirmPassword">Përsërite fjalëkalimin</label>
+        <input id="confirmPassword" name="confirmPassword" type="password" minlength="8" maxlength="72"
+               autocomplete="new-password" required>
+        <p class="field-error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></p>
+
+        <button class="button primary full-width" type="submit">Krijo llogari</button>
+    </form>
+    <p class="auth-switch">Ke llogari tashmë? <a th:href="@{/login}">Hyr këtu</a></p>
+</main>
+</body>
+</html>

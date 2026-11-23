@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="sq" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kyçu · Katalogu i produkteve</title>
+    <link rel="stylesheet" th:href="@{/armendkrasniqi/css/style.css}">
+</head>
+<body class="login-page">
+<main class="login-card">
+    <h1>Katalogu i produkteve</h1>
+    <p>Kyçu për të menaxhuar produktet dhe kategoritë.</p>
+    <div class="alert success" th:if="${registeredMessage}" th:text="${registeredMessage}"></div>
+    <div class="alert error" th:if="${param.error}">Përdoruesi ose fjalëkalimi është gabim.</div>
+    <div class="alert success" th:if="${param.logout}">Dolët me sukses.</div>
+    <form th:action="@{/login}" method="post">
+        <label for="username">Përdoruesi</label>
+        <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+        <label for="password">Fjalëkalimi</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button class="button primary full-width" type="submit">Kyçu</button>
+    </form>
+    <p class="auth-switch">Nuk ke llogari? <a th:href="@{/signup}">Krijo një llogari</a></p>
+</main>
+</body>
+</html>
